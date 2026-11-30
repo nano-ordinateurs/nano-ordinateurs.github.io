@@ -37,7 +37,7 @@ while True:
     btn1_etat_ancien = btn1_etat_nouveau
 
     del1.on()
-    time.sleep(slp)          # ← float accepté, plus de int()
+    time.sleep(slp)         
     del1.off()
     time.sleep(slp)
 ```
@@ -185,54 +185,3 @@ while True:
 
 ```
 
-## Question 5
-
-```py
-
-from machine import Pin, ADC
-import time
-
-pot = ADC(Pin(34))
-pot.atten(ADC.ATTN_11DB)
-pot.width(ADC.WIDTH_12BIT)
-
-code = [1234, 4021, 2560]
-
-TOLERANCE_STABLE = 30    # fluctuation tolérée pour considérer le pot stable
-TOLERANCE_CODE = 100     # marge acceptée autour de chaque valeur du code
-DUREE_STABLE_MS = 1000   # durée de stabilité requise pour valider un choix
-
-position = 0
-valeur_reference = pot.read()
-debut_stable = time.ticks_ms()
-attente_mouvement = False
-
-print("Cadenas verrouillé. Entrez la combinaison.")
-
-while True:
-    v = pot.read()
-    print(v)
-    maintenant = time.ticks_ms()
-
-    if abs(v - valeur_reference) > TOLERANCE_STABLE:
-        valeur_reference = v
-        debut_stable = maintenant
-        attente_mouvement = False
-    else:
-        # Valeur stable : on vérifie si elle l'est depuis assez longtemps
-        if (not attente_mouvement) and time.ticks_diff(maintenant, debut_stable) >= DUREE_STABLE_MS:
-            print("Choix validé :", valeur_reference)
-            if abs(valeur_reference - code[position]) <= TOLERANCE_CODE:
-                position += 1
-                print("Bonne valeur !", position, "/", len(code))
-                if position == len(code):
-                    print("*** Cadenas déverrouillé ! ***")
-                    break
-            else:
-                print("Mauvaise valeur, la séquence est réinitialisée.")
-                position = 0
-            attente_mouvement = True
-
-    time.sleep_ms(20)
-
-```
