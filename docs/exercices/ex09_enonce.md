@@ -1,63 +1,67 @@
-# Exercice 09 - Le jeu Simon
+# Exercice 09 – DAC et PWM
 
-Dans cet exercice on va reproduire le jeu Simon avec notre ESP32. Si vous ne connaissez pas le jeu, vous en avez un aperçu ici : [https://fr.wikipedia.org/wiki/Simon_(jeu)](https://fr.wikipedia.org/wiki/Simon_(jeu)){target=_blank}
+## Question 1 – Luminosité d’une DEL
 
-On va simplifier le montage en n'utilisant que deux couleurs pour notre jeu: jaune et bleu  
+À l’aide du circuit fourni, contrôler la luminosité de la DEL avec la PWM.
 
-## Principe du jeu
+- Faire varier la luminosité de 0 au maximum, puis retour à 0, en boucle.
 
-Le jeu consiste à reproduire une suite de couleur générée aléatoirement. La suite commence par une seule couleur et un nouvel élément s'ajoute à chaque fois que le joueur réussi à reproduire la suite. Exemple : 
+---
 
-- Premier round : jaune. 
-- Deuxième round : jaune, jaune
-- Troisième round : jaune, jaune, bleu
-- Etc.
+## Question 2 – Balayage d’un servomoteur
 
-Le but du jeu est d'atteindre le round le plus élevé. Le jeu se termine quand on atteint le niveau 10.
+Brancher un servomoteur à l’ESP32 et réaliser un balayage continu :
 
-## Montage
+- de 0° à 180° ;
+- puis de 180° à 0° ;
+- avec une petite pause entre chaque position.
 
-Pour notre jeu, nous allons faire un montage avec : 
+---
 
-- Un écran LCD
-- Une DEL jaune et une DEL bleu
-- Un bouton jaune et un bouton bleu
-- Un *buzzer* passif
+## Question 3 – Commande par deux boutons
 
-!!! Attention
+Contrôler le servomoteur avec deux boutons :
 
-        Vous devez tenir compte de l'effet de *debounce* sur vos boutons.
-        Utilisez la fonction *outputCW* de la librairie *DacESP32* pour vous assurez que votre code répond toujours lors de la génération de sons. 
+- le premier bouton augmente l’angle ;
+- le second bouton diminue l’angle ;
+- rester entre 0° et 180°.
 
-## Déroulement du jeu
+---
 
-### Écran de démarrage
+## Question 4 – Commande par potentiomètre
 
-- Au démarrage, sur l'écran LCD on affiche sur la première ligne "Simon le jeu" et "Meilleur: xxx" sur la deuxième ligne où xxx représente le meilleur niveau atteint par les joueurs. (Le record se réinitialise à chaque démarrage)
-- Le jeu va commencer si on appuie sur un des deux boutons.
+Contrôler le servomoteur avec un potentiomètre :
 
-### Écran niveau
+- la position du potentiomètre doit refléter la position du servomoteur ;
+- potentiomètre au minimum → 0° ;
+- potentiomètre au maximum → 180°.
 
-- Pour chaque niveau:
-    - Affiche "Niveau x" sur la première ligne et "Mémorise" sur la deuxième (x représente le niveau actuel)
-    - Reproduit la suite sur les DEL pendant 1 seconde par élément.
-    - Un son associé a chaque couleur est joué en meme temps que la DEL s`allume.
-    - Ensuite affiche "Niveau x" sur la première ligne et "Votre tour" sur la deuxième ligne + un son plus aigu est joué
-    - Il n'y a pas de limite de temps pour le joueur
-    - Le joueur doit reproduire la suite avec les boutons aux couleurs correspondantes
-    - La DEL et le son correspondant sont actifs lorsque le joueur appuie sur un bouton
-- Si le joueur se trompe dans la suite
-    - Affiche ""Niveau x" sur la première ligne et "Erreur" sur la deuxième
-    - Un son plus grave est joué pour indiquer l`erreur
-    - Après 5 secondes affiche *Partie terminée* sur la deuxième ligne
-    - Après 5 secondes affiche l'écran de démarrage.
-- Si le joueur réussit
-    - Affiche "Niveau x" sur la première ligne et "Bravo" sur la deuxième
-    - Une séquence de 2 sons (grave puis aigu) indique le succès 
-    - Après 5 secondes affiche un nouveau niveau
+---
 
-   
-> Optionnel: Ajouter un bouton rouge et une DEL rouge pour rendre le jeu plus intéressant
- 
+## Question 5 – Erreur des convertisseurs
+
+Brancher une broche DAC directement sur une broche ADC.
+
+1. Envoyer plusieurs valeurs au DAC.
+2. Lire la valeur ADC correspondante.
+3. Estimer l’erreur entre la tension théorique et la tension mesurée.
+4. Proposer des pistes pour réduire cette erreur.
 
 
+--- 
+
+## Question 6 (bonus) - Le thermistor
+
+Le thermistor est une résistance donc la valeur varie on fonction de la température. Il est donc possible à l'aide du montage suivant et en applicant la formule suivante de calculer la température.
+
+```
+T2 = 1/((1/ T1) + ln (𝑅𝑡/R )/𝐵)
+
+Avec T1 = 25
+    B=3950
+    R=10k
+
+La variable Rt est la resistance du thermistor que vous devez determiner.
+```
+
+![Schéma du montage](thermistor.png)

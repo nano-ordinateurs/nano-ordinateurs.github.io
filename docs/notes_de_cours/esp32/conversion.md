@@ -61,3 +61,34 @@ V_mesurée = valeur_ADC × V_plage / Max_résolution
 
 
 ## Conversion digital a analogue
+
+
+L’ESP32 possède aussi un convertisseur numérique à analogue, appelé DAC (Digital to Analog Converter). Il permet de générer une tension précise sur une broche à partir d’une valeur numérique. La programmation en utilisant le DAC est simple, contrairement à l'ADC il n'y a pas de réglages à faire. Le DAC permet d’envoyer des valeurs en sortie avec une résolution de **8 bits** (256 pas), ce qui est suffisant pour la majorité des cas d’usage. En d’autres termes, on est capable d’obtenir des valeurs entre `0 V` et `3,3 V` avec 256 valeurs possibles entre ces deux extrémités, c’est-à-dire des valeurs numériques de `0` à `255`.
+
+Une particularité est spécifique au DAC, contrairement à l'ADC, le nombre de d'unité de convertion digital a analogue est très faible. On a seulement deux broches disponible pour cela : 
+
+- GPIO 25 -> DAC1
+- GPIO 26 -> DAC2
+
+
+### Exemple MicroPython
+
+```python
+from machine import DAC, Pin
+import time
+
+dac = DAC(Pin(25))  # GPIO 25 -> DAC1
+
+while True:
+    for valeur in range(256):   # 0 à 255
+        dac.write(valeur)
+        time.sleep_ms(10)
+```
+
+### Relation entre valeur numérique et tension de sortie
+
+Avec une résolution de 8 bits, la tension de sortie peut être estimée par la formule suivante :
+
+```text
+V_sortie ≈ valeur_DAC × 3,3 / 255
+```
