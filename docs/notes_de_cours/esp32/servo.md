@@ -15,9 +15,9 @@ Un servomoteur classique ne tourne donc pas sans arret, il se positionne à un *
 
 Dans notre cas, nos servomoteurs seront munis de **3 connexions** :
 
-- une alimentation de `5 V` 
-- une commande (*control*) 
-- une connexion à la terre (`GND`)
+- une alimentation de `5 V` qui est rouge.
+- une commande (*control*) qui est jaune.
+- une connexion à la terre (`GND`) qui est de couleur brune.
 
 Le contrôle du moteur est fait à l’aide d’une simple broche GPIO de l’ESP32. Cette broche n’alimente pas le moteur : elle envoie uniquement le **signal de commande**. L’alimentation du servomoteur doit donc être fournie séparément, idéalement par une alimentation `5 V` capable de fournir assez de courant.
 
