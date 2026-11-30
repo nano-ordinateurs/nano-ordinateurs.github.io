@@ -4,7 +4,7 @@
 
 Les servomoteurs sont un type de moteur électrique permettant de faire des mouvements très précis. L’invention des servomoteurs date de la Seconde Guerre mondiale : il y avait un besoin criant pour des moteurs simples et précis afin de contrôler des radars ou des canons. Pour résoudre ce problème, les ingénieurs ont inventé un moteur qui corrige sa position tant qu’il est sous tension pour rester sur l’angle prescrit par la commande.
 
-Un servomoteur classique ne tourne donc pas en continu : il se positionne à un **angle précis** compris, dans la plupart des cas, entre `0°` et `180°`. Il contient généralement :
+Un servomoteur classique ne tourne donc pas sans arret, il se positionne à un **angle précis** compris, dans la plupart des cas, entre `0°` et `180°`. Il contient généralement :
 
 - un moteur DC
 - un réducteur
@@ -38,8 +38,6 @@ Pour un servomoteur standard de `0°` à `180°` :
 | `1,5 ms` | `90°` |
 | `2,0 ms` | `180°` |
 
-Certains servomoteurs acceptent une plage légèrement plus large, par exemple de `0,5 ms` à `2,5 ms`. Il faut toujours vérifier la fiche technique du servomoteur pour éviter de le pousser en butée.
-
 La période restant fixe à `20 ms`, le rapport cyclique correspondant est :
 
 ```text
@@ -54,7 +52,6 @@ Exemples :
 | `1,5 ms` | `1,5 / 20 = 7,5 %` | `0,2475 V` |
 | `2,0 ms` | `2 / 20 = 10 %` | `0,33 V` |
 
-> La tension moyenne n’est pas ce qui alimente le moteur : c’est la **durée de l’impulsion haute** qui est interprétée par l’électronique du servomoteur.
 
 ## Commande en MicroPython
 
