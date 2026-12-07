@@ -1,64 +1,64 @@
 # Écran LCD
 
-L'écran LCD que nous allons utiliser est le I2C LCD1602. Grâce à un module de communication parallèle/série intégré il n'y a que 4 branchements à faire. Référez-vous aux images suivantes pour les branchements : 
-
-![lcd_01](../../assets/images/lcd_01.png){.center .shadow}
+L'écran LCD que nous allons utiliser est le LCD1602 I2C. Il affiche 2 lignes de 16 caractères. Grâce à un module de conversion parallèle/série intégré, il n'y a que 4 branchements à faire. Référez-vous aux images suivantes pour les branchements :
 
 ![lcd_02](../../assets/images/lcd_02.png){.center .shadow}
 
-*Libre à vous d'utiliser les ports GPIO que vous souhaitez*
 
-> Attention: Arduino définit SDA et SCL dans les Sketch comme 21 et 22, qui sont les broches par défaut pour le I2C.  Si vous voulez utiliser d'autres broches pour votre montage, utilisez vos propres defines (ex. BROCHE_SDA).
+!!! warning "L'adresse change selon le fabricant"
+    L'adresse I2C du module LCD dépend du fabricant : votre écran peut utiliser `0x27` ou `0x3F`, même s'il semble identique à celui de votre voisin. Vérifiez-la avec `i2c.scan()` et notez-la une fois validée.
 
-> Attention: L'adresse IC2 du module LCD change avec le manufacturier:  votre LCD du kit Freenove peut utiliser 0x3F ou 0x27, même s'il semble identique à celui de votre voisin. Notez l'adresse à utiliser pour votre LCD une fois validé.
+## Installation de la bibliothèque
 
-## Installation de la librairie 
+L'écran a besoin de deux fichiers de la bibliothèque Freenove : `LCD_API.py` et `I2C_LCD.py`. Téléversez-les tous les deux sur l'ESP32 avec Thonny :
 
-Dans Arduino IDE installez la librairie `LiquidCrystal I2C`.
+1. Téléchargez les deux fichiers (voir les liens dans les sources).
+2. Dans Thonny, ouvrez **Affichage > Fichiers**.
+3. Dans le panneau de l'ordinateur, faites un clic droit sur chaque fichier et choisissez **Upload to /**.
 
-![lcd_03](../../assets/images/lcd_03.png){.center .shadow}
+Gardez exactement les mêmes noms, avec les majuscules : `I2C_LCD.py` importe `LCD_API.py` par son nom.
 
 ## Utilisation
 
-L'extrait de code suivant est tiré d'un tutoriel de la documentation de Freenove. Il vous montre comment afficher un texte sur l'écran.
+Le programme suivant affiche un texte sur les deux lignes de l'écran :
 
-```c linenums="1"
-// Importation des librairies
-#include <LiquidCrystal_I2C.h>
-#include <Wire.h>
+```python
+from machine import Pin, I2C
+from I2C_LCD import I2cLcd
 
-#define BROCHE_SDA 13 //Broche SDA
-#define BROCHE_SCL 14 //Broche SCL
+i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)
 
-// Instanciation de l'écran
-LiquidCrystal_I2C lcd(0x3F, 16, 2);
-// Si l'écran ne peut afficher le texte changer la ligne pour 
-// LiquidCrystal_I2C lcd(0x27, 16, 2);
+# Choisir l'adresse de l'écran : 0x27 ou 0x3F selon le modèle
+adresse = 0x27 if 0x27 in i2c.scan() else 0x3F
 
-void setup() {
-  Wire.begin(BROCHE_SDA, BROCHE_SCL); // branchement des broches IIC
-  lcd.init(); // Initialisation de l'écran
-  lcd.backlight(); // Allume la lumière de fond
-  lcd.setCursor(0,0); // Positionne le curseur à la colonne 0, ligne 0
-  lcd.print("hello, world! ");
-}
+lcd = I2cLcd(i2c, adresse, 2, 16)   # bus, adresse, nombre de lignes, nombre de colonnes
 
-void loop() {
-  lcd.setCursor(0,1); // Positionne le curseur à la colonne 0, ligne 1
-  lcd.print("Counter:");
-  lcd.print(millis() / 1000);
-  delay(1000);
-}
+lcd.move_to(0, 0)          # colonne 0, ligne 0 (en haut à gauche)
+lcd.putstr("Bonjour!")
+lcd.move_to(0, 1)          # colonne 0, ligne 1 (deuxième ligne)
+lcd.putstr("ESP32 + I2C")
 ```
 
-Pour écrire dans l'écran, on va positionner le curseur à l'endroit désiré avec la commmande `setCursor(Colonne, Ligne)` et ensuite écrire le texte désiré avec `print("mon texte")`.
+Pour écrire sur l'écran, on positionne d'abord le curseur à l'endroit voulu avec `move_to(colonne, ligne)`, puis on écrit le texte avec `putstr("mon texte")`. Les colonnes et les lignes sont numérotées à partir de 0.
 
-- `setCursor(Colonne, Ligne)` : Positionne le curseur à la colonne et la ligne spécifiées
-- `print("texte")` : Affiche le texte à partir de la position du curseur
-- `clear()` : Efface tout l'écran
+| Méthode | Rôle |
+| --- | --- |
+| `move_to(colonne, ligne)` | Place le curseur à la colonne et à la ligne indiquées |
+| `putstr("texte")` | Affiche le texte à partir de la position du curseur |
+| `clear()` | Efface tout l'écran et replace le curseur en haut à gauche |
+| `backlight_on()` / `backlight_off()` | Allume ou éteint le rétroéclairage |
+| `show_cursor()` / `hide_cursor()` | Affiche ou cache le curseur |
+| `blink_cursor_on()` / `blink_cursor_off()` | Fait clignoter le curseur ou arrête le clignotement |
+
+!!! warning "Pas d'accents"
+    L'écran ne connaît pas les lettres accentuées : un « é » s'affiche comme un symbole bizarre. Écrivez vos textes sans accents.
 
 
 ## Sources
 
-- Freenove. (n.d.). Freenove/freenove_ultimate_starter_kit_for_esp32: Apply to FNK0047. [https://github.com/Freenove/Freenove_Ultimate_Starter_Kit_for_ESP32](https://github.com/Freenove/Freenove_Ultimate_Starter_Kit_for_ESP32) 
-- ESP32 - LCD. ESP32 Tutorial. (n.d.). [https://esp32io.com/tutorials/esp32-lcd](https://esp32io.com/tutorials/esp32-lcd) 
+[Bibliothèque pour écran LCD : LCD_API.py](https://github.com/Freenove/Freenove_Ultimate_Starter_Kit_for_ESP32/blob/master/Python/Python_Libraries/LCD_API.py)
+
+[Bibliothèque pour écran LCD : I2C_LCD.py](https://github.com/Freenove/Freenove_Ultimate_Starter_Kit_for_ESP32/blob/master/Python/Python_Libraries/I2C_LCD.py)
+
+
+[Documentation de l'écran LCD](https://docs.freenove.com/projects/fnk0047/en/latest/fnk0047/codes/Python/20_LCD1602.html)
