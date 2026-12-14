@@ -72,7 +72,9 @@ nav:
       - Exercice 07 - Exercice 07 : correction/ex07_correction.md
       - Exercice 08 - Exercice 08 : correction/ex08_correction.md
       - Exercice 09 - Exercice 09 : correction/ex09_correction.md
-      - Examen 1 - Examen 1 : correction/examen1_correction.md 
+      - Examen 1 - Examen 1 : correction/examen1_correction.md
+      - Examen 2 - Examen 2 : correction/examen2_correction.md 
+
 theme: 
   name: material
   language: fr
