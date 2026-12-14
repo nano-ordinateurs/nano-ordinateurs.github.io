@@ -27,6 +27,7 @@ nav:
       - Conversion : notes_de_cours/esp32/conversion.md
       - Communication : notes_de_cours/esp32/communication.md
       - Pwm : notes_de_cours/esp32/pwm.md
+      - Ino et C : notes_de_cours/C.md
       # - Le moniteur série: notes_de_cours/esp32/serial_monitor.md
       # - Pause dans le traitement / millis(): notes_de_cours/esp32/millis.md
       # - Connexion Bluetooth: notes_de_cours/esp32/bluetooth.md
@@ -61,6 +62,7 @@ nav:
       - Examen 2 - ESP32: exercices/examen2/examen2.md
       - Exercice 09 - ESP32 - PWM et DAC: exercices/ex09_enonce.md
       - Exercice 10 - ESP32 - I2C: exercices/ex10_enonce.md
+      - Exercice 11 - ESP32 - Revision : correction/ex10_correction.md
  #     - Exercice 11 - Lego EV3 - Démarrage ev3dev: exercices/ex11_enonce.md
  #     - Exercice 12 - Lego EV3 - Compétition de bulldozer: exercices/ex12_enonce.md
   - 'Correction':
