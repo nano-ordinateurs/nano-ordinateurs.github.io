@@ -30,14 +30,14 @@ Que faire si deux composants ont la même adresse lorsqu'on utilise l'I2C?
 
 ### Question 1
 
-Utilisez 3 DEL et faites en sorte que l'intensité de leur lumière soit sinusoïdale, l'une à la suite de l'autre. En d'autres termes, on veut une guirlande qui donne l'impression que la lumière voyage à travers elle.
+Utilisez 3 DEL et faites en sorte que l'intensité de leur lumière soit sinusoïdale (ou bien tout autre forme qui monte et descent sur un periode), l'une à la suite de l'autre. En d'autres termes, on veut une guirlande qui donne l'impression que la lumière voyage à travers elle.
 
 ### Question 2
 
 À l'aide de votre écran LCD, affichez la tension du potentiomètre en volts sur la première ligne. Sur la deuxième ligne, affichez une barre qui se remplit selon la position du potentiomètre.
 
 - Potentiomètre au minimum : la ligne est vide. 
-- Potentiomètre au maximum : les 16 cases sont pleines.
+- Potentiomètre au maximum : les 16 cases sont pleines (essayez `chr(255)` pour la caractere plein).
 
 ### Question 3
 
