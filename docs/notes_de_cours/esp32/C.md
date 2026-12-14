@@ -62,7 +62,9 @@ free(tampon);         // ne pas oublier!
 
 # Arduino Ino
 
-Dans votre prochain cours, vous utiliserez l'éditeur [Arduino](https://www.arduino.cc/en/software) pour programmer dans un langage plus proche du C. Il s'agit du langage INO (l'extension des fichiers `.ino`). C'est du **C++** auquel Arduino ajoute des fonctions toutes prêtes pour utiliser les broches. Pour nos programmes, on écrira surtout comme en C (sans objet et de manière très impérative).
+Dans votre prochain cours, vous utiliserez l'éditeur [Arduino](https://www.arduino.cc/en/software) pour programmer dans un langage plus proche du C. Il s'agit du langage INO (l'extension des fichiers `.ino`). C'est du **C++** auquel Arduino ajoute des fonctions toutes prêtes pour utiliser les broches. Pour nos programmes, on écrira surtout comme en C (sans objet et de manière très impérative). 
+
+Des exemples de code : https://docs.arduino.cc/built-in-examples/ .
 
 
 # Allez plus loin :
