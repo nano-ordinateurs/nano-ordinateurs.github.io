@@ -27,7 +27,7 @@ nav:
       - Conversion : notes_de_cours/esp32/conversion.md
       - Communication : notes_de_cours/esp32/communication.md
       - Pwm : notes_de_cours/esp32/pwm.md
-      - Ino et C : notes_de_cours/essp32/C.md
+      - Ino et C : notes_de_cours/esp32/C.md
       # - Le moniteur série: notes_de_cours/esp32/serial_monitor.md
       # - Pause dans le traitement / millis(): notes_de_cours/esp32/millis.md
       # - Connexion Bluetooth: notes_de_cours/esp32/bluetooth.md
