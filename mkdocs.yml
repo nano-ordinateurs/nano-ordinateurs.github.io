@@ -62,7 +62,7 @@ nav:
       - Examen 2 - ESP32: exercices/examen2/examen2.md
       - Exercice 09 - ESP32 - PWM et DAC: exercices/ex09_enonce.md
       - Exercice 10 - ESP32 - I2C: exercices/ex10_enonce.md
-      - Exercice 11 - ESP32 - Revision : correction/ex10_correction.md
+      - Exercice 11 - ESP32 - Revision : correction/ex11_enonce.md
  #     - Exercice 11 - Lego EV3 - Démarrage ev3dev: exercices/ex11_enonce.md
  #     - Exercice 12 - Lego EV3 - Compétition de bulldozer: exercices/ex12_enonce.md
   - 'Correction':
@@ -72,6 +72,8 @@ nav:
       - Exercice 07 - Exercice 07 : correction/ex07_correction.md
       - Exercice 08 - Exercice 08 : correction/ex08_correction.md
       - Exercice 09 - Exercice 09 : correction/ex09_correction.md
+      - Exercice 10 - Exercice 10 : correction/ex10_correction.md
+      - Exercice 11 - Exercice 11 : correction/ex11_correction.md
       - Examen 1 - Examen 1 : correction/examen1_correction.md
       - Examen 2 - Examen 2 : correction/examen2_correction.md 
 
